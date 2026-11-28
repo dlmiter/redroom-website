@@ -769,8 +769,8 @@ main {
 
 .home-booking-section {
     width: min(900px, 100%);
-    padding-top: 4rem;
-    padding-bottom: 4rem;
+    padding-top: 3rem;
+    padding-bottom: 3rem;
 }
 
 .home-booking-section h2 {
@@ -785,7 +785,7 @@ main {
 
 .home-booking-options {
     width: min(700px, 100%);
-    margin: 0 auto 2rem;
+    margin: 0 auto 1rem;
 
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -799,7 +799,7 @@ main {
 
     padding: 1.5rem;
 
-    border: 1px solid #444444;
+    border: 3px solid #444444;
 
     color: #ffffff;
     text-decoration: none;
