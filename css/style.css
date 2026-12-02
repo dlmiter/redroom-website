@@ -1962,3 +1962,14 @@ html[lang="en"] .privacy-copy-en {
         padding-top: 1rem;
     }
 }
+
+/* ---------- Booking page award ---------- */
+
+.booking-page .restaurant-guru-award {
+    margin-top: 2rem;
+    justify-content: center;
+}
+
+.booking-page .restaurant-guru-award #rg26-circle-r-ribbon {
+    transform-origin: top center;
+}
