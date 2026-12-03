@@ -1487,6 +1487,11 @@ main {
         padding-top: 1.5rem;
     }
 
+    #opening-hours-title {
+        font-size: clamp(1.25rem, 6.5vw, 2.25rem);
+        white-space: nowrap;
+    }
+
     /* Booking section spacing */
     .content-section.home-booking-section {
         padding-top: 1.5rem;
