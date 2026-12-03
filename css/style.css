@@ -1460,7 +1460,7 @@ main {
 
 @media (max-width: 750px) {
 
-    /* Red hero area behind the Red room logo */
+    /* Red hero area */
     .hero-content {
         min-height: 135px;
         padding: 1.25rem 1rem;
@@ -1471,9 +1471,29 @@ main {
         height: 125px;
     }
 
+    /* Karaoke section spacing */
+    .content-section.karaoke-section {
+        padding-top: 1.5rem;
+        padding-bottom: 1.5rem;
+    }
+
     /* Venue image */
     .image-strip {
         height: 125px;
+    }
+
+    /* Bar opening hours spacing */
+    .content-section.opening-hours-section {
+        padding-top: 1.5rem;
+    }
+
+    /* Booking section spacing */
+    .content-section.home-booking-section {
+        padding-bottom: 1.25rem;
+    }
+
+    .home-booking-options {
+        margin-bottom: 0;
     }
 
     /* Instagram Reel strip */
@@ -1488,6 +1508,19 @@ main {
     /* Map */
     .map-section {
         height: 210px;
+    }
+
+    /* Footer spacing */
+    .footer-grid {
+        row-gap: 1rem;
+    }
+
+    .footer-grid > .footer-contact {
+        margin-bottom: 1rem;
+    }
+
+    .footer-social .restaurant-guru-award {
+        margin-top: 0;
     }
 }
 
