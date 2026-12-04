@@ -1511,12 +1511,17 @@ main {
 
     .gallery-title {
         padding-top: 1rem;
+        padding-bottom: 1.25rem;
     }
 
     /* Booking section spacing */
     .content-section.home-booking-section {
         padding-top: 1.5rem;
         padding-bottom: 1.25rem;
+    }
+
+    .home-booking-intro {
+        margin-bottom: 1rem !important;
     }
 
     .home-booking-options {
