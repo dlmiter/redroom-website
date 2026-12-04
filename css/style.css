@@ -1462,8 +1462,8 @@ main {
 
     /* Red hero area */
     .hero-content {
-        min-height: 135px;
-        padding: 1.25rem 1rem;
+        min-height: 0;
+        padding: 0.75rem 1rem;
     }
 
     /* Hero / banner video */
