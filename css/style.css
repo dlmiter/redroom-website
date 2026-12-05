@@ -2071,3 +2071,23 @@ html[lang="en"] .privacy-copy-en {
     vertical-align: baseline;
     white-space: nowrap;
 }
+
+/* ---------- Mobile booking and schedule spacing ---------- */
+
+@media (max-width: 750px) {
+
+    #home-booking-title {
+        font-size: clamp(1.5rem, 8vw, 3rem);
+        white-space: nowrap;
+        margin-bottom: 0.5rem;
+    }
+
+    .home-booking-intro {
+        font-weight: 700;
+    }
+
+    .karaoke-section .karaoke-row.is-current,
+    .opening-hours-section .hours-row.is-today {
+        margin-bottom: 0.35rem;
+    }
+}
