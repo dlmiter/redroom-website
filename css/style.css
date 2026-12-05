@@ -1422,15 +1422,15 @@ main {
     }
 
     .footer-contact a {
-        min-height: 36px;
+        min-height: 32px;
     }
 
     .footer-contact p {
-        margin-bottom: 0.2rem;
+        margin-bottom: 0.1rem;
     }
 
     .footer-contact address {
-        margin-top: 0.5rem;
+        margin-top: 0.25rem;
     }
 
     .footer-contact address br {
