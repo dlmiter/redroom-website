@@ -356,7 +356,7 @@ function renderStaticLanguage() {
         }
 
         if (homeBookingTitle) {
-            homeBookingTitle.textContent = "BOKA RED ROOM";
+            homeBookingTitle.innerHTML = 'BOKA <span class="redroom-brand">Red room</span>';
         }
 
         if (homeBookingIntro) {
@@ -439,7 +439,7 @@ function renderStaticLanguage() {
         }
 
         if (homeBookingTitle) {
-            homeBookingTitle.textContent = "BOOK RED ROOM";
+            homeBookingTitle.innerHTML = 'BOOK <span class="redroom-brand">Red room</span>';
         }
 
         if (homeBookingIntro) {
