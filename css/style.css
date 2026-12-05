@@ -2058,3 +2058,16 @@ html[lang="en"] .privacy-copy-en {
 .booking-page .restaurant-guru-award #rg26-circle-r-ribbon {
     transform-origin: top center;
 }
+
+/* ---------- Red room trademark ---------- */
+
+.redroom-brand {
+    font-family: "Besley", serif;
+    font-weight: 700;
+    font-size: inherit;
+    line-height: inherit;
+    letter-spacing: 0.01em;
+    text-transform: none;
+    vertical-align: baseline;
+    white-space: nowrap;
+}
