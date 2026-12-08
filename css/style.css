@@ -305,7 +305,7 @@ main {
 
 .karaoke-status.is-starting {
     color: #c1121f;
-    animation: opening-status-dim 1.75s ease-in-out infinite;
+    animation: none;
 }
 
 .karaoke-status.is-live {
@@ -416,7 +416,7 @@ main {
 
 .hours-open.is-opening {
     color: #c1121f;
-    animation: opening-status-dim 1.75s ease-in-out infinite;
+    animation: none;
 }
 
 .hours-open.is-open {
