@@ -687,3 +687,51 @@ if (navbar) {
         { passive: true }
     );
 }
+
+/* ---------- Responsive booking navigation ---------- */
+
+(() => {
+    const bookingLink = document.getElementById("nav-booking-link");
+    const gallery = document.querySelector(".gallery-strip");
+    const map = document.querySelector(".map-section");
+    const bookingHash = "#home-booking-title";
+
+    if (!bookingLink || !gallery || !map) return;
+
+    function scrollToBooking(behavior = "smooth") {
+        const mobile = window.matchMedia("(max-width: 750px)").matches;
+
+        const position = mobile
+            ? gallery.getBoundingClientRect().top + window.scrollY
+            : map.getBoundingClientRect().top + window.scrollY - window.innerHeight;
+
+        window.scrollTo({
+            top: Math.max(0, position),
+            behavior: behavior
+        });
+    }
+
+    bookingLink.addEventListener("click", (event) => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+
+        event.preventDefault();
+
+        if (window.location.hash !== bookingHash) {
+            history.pushState(null, "", bookingHash);
+        }
+
+        scrollToBooking();
+    });
+
+    window.addEventListener("load", () => {
+        if (window.location.hash === bookingHash) {
+            scrollToBooking("instant");
+        }
+    });
+
+    window.addEventListener("hashchange", () => {
+        if (window.location.hash === bookingHash) {
+            scrollToBooking();
+        }
+    });
+})();
