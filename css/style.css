@@ -2136,3 +2136,15 @@ html[lang="en"] .privacy-copy-en {
         text-align: right;
     }
 }
+
+/* ---------- Booking navigation scroll position ---------- */
+
+#home-booking-title {
+    scroll-margin-top: 220px;
+}
+
+@media (max-width: 750px) {
+    #home-booking-title {
+        scroll-margin-top: 160px;
+    }
+}
