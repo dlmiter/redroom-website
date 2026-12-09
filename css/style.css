@@ -2191,3 +2191,9 @@ html[lang="en"] .privacy-copy-en {
         padding-top: 1.125rem;
     }
 }
+
+/* ---------- Footer address typography ---------- */
+
+.footer-contact address {
+    font-weight: 400;
+}
