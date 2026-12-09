@@ -2194,6 +2194,7 @@ html[lang="en"] .privacy-copy-en {
 
 /* ---------- Footer address typography ---------- */
 
-.footer-contact address {
+.footer-contact address,
+.footer-contact a[href^="tel:"] {
     font-weight: 400;
 }
