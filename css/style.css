@@ -1948,12 +1948,17 @@ html[lang="en"] .privacy-copy-en {
 
 /* Mobile */
 
-@media (max-width: 650px) {
+/* Mobile */
+
+@media (max-width: 750px) {
     .karaoke-schedule,
     .opening-hours-list {
-        --schedule-indent: 4.5rem;
+        --schedule-indent: 0;
 
-        width: 100%;
+        width: max-content;
+        min-width: min(60vw, 100%);
+        max-width: 100%;
+        margin: 0 auto;
     }
 
     .karaoke-row,
@@ -1966,7 +1971,13 @@ html[lang="en"] .privacy-copy-en {
 
     .karaoke-summary-row .karaoke-day,
     .hours-summary-row .hours-day {
-        padding-left: var(--schedule-indent);
+        padding-left: 0;
+    }
+
+    .karaoke-time,
+    .hours-time {
+        justify-self: end;
+        text-align: right;
     }
 }
 
