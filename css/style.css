@@ -2198,3 +2198,15 @@ html[lang="en"] .privacy-copy-en {
 .footer-contact a[href^="tel:"] {
     font-weight: 400;
 }
+
+/* ---------- Spacing above phone number ---------- */
+
+.footer-contact p:has(a[href^="tel:"]) {
+    margin-top: 0.5rem;
+}
+
+@media (max-width: 750px) {
+    .footer-contact p:has(a[href^="tel:"]) {
+        margin-top: 0.25rem;
+    }
+}
