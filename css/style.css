@@ -2102,3 +2102,37 @@ html[lang="en"] .privacy-copy-en {
         margin-bottom: 0.35rem;
     }
 }
+
+/* ---------- Centred desktop schedules ---------- */
+
+@media (min-width: 751px) {
+
+    .karaoke-schedule,
+    .opening-hours-list {
+        --schedule-indent: 0;
+
+        width: max-content;
+        min-width: 60%;
+        max-width: 100%;
+        margin: 0 auto;
+    }
+
+    .karaoke-row,
+    .hours-row {
+        grid-template-columns: minmax(0, 1fr) max-content;
+
+        width: 100%;
+        column-gap: 1.5rem;
+    }
+
+    .karaoke-summary-row .karaoke-day,
+    .hours-summary-row .hours-day {
+        padding-left: 0;
+    }
+
+    .karaoke-time,
+    .hours-time {
+        justify-self: end;
+        text-align: right;
+    }
+}
