@@ -2148,3 +2148,46 @@ html[lang="en"] .privacy-copy-en {
         scroll-margin-top: 160px;
     }
 }
+
+/* ---------- Compact desktop spacing ---------- */
+
+@media (min-width: 751px) {
+
+    /* Hero banner → KARAOKE → Venue picture */
+    .content-section.karaoke-section {
+        padding-top: 1.75rem;
+        padding-bottom: 1.525rem;
+    }
+
+    /* Venue picture → ÖPPETTIDER BAR */
+    .content-section.opening-hours-section {
+        padding-top: 1.5rem;
+    }
+
+    /* GALLERI → Gallery */
+    .gallery-title {
+        padding-bottom: 1.25rem;
+    }
+
+    /* Gallery → BOKA Red room */
+    .content-section.home-booking-section {
+        padding-top: 1.5rem;
+        padding-bottom: 1.5rem;
+    }
+
+    /* Booking buttons → Map */
+    .home-booking-options {
+        margin-bottom: 0.5rem;
+    }
+}
+
+@media (min-width: 751px) and (hover: hover) and (pointer: fine) {
+
+    .gallery-title {
+        padding-bottom: 0.875rem;
+    }
+
+    .content-section.home-booking-section {
+        padding-top: 1.125rem;
+    }
+}
