@@ -2216,3 +2216,15 @@ html[lang="en"] .privacy-copy-en {
 .site-header:has(.hero-content) .navbar {
     background: #222222;
 }
+
+/* ---------- Karaoke navigation scroll position ---------- */
+
+#karaoke {
+    scroll-margin-top: 345px;
+}
+
+@media (max-width: 750px) {
+    #karaoke {
+        scroll-margin-top: 190px;
+    }
+}
