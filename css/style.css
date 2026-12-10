@@ -2044,6 +2044,10 @@ html[lang="en"] .privacy-copy-en {
         line-height: 1.4;
     }
 
+    .footer-social {
+        align-self: center;
+    }
+
     .restaurant-guru-award {
         margin-top: 0;
         justify-content: center;
