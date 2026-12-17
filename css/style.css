@@ -2282,3 +2282,31 @@ html[lang="en"] .privacy-copy-en {
         opacity: 0.25;
     }
 }
+
+/* ---------- Desktop door decorations ---------- */
+
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+
+    #oppettider {
+        position: relative;
+    }
+
+    .door-left {
+        right: calc(100% + 20px);
+        top: 25px;
+    }
+
+    .door-right {
+        left: calc(100% + 20px);
+        bottom: 25px;
+    }
+
+    .door-left span,
+    .door-right span {
+        background-image: url("../images/door.svg");
+    }
+
+    .door-right span {
+        transform: scaleX(-1);
+    }
+}
