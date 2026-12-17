@@ -2232,3 +2232,53 @@ html[lang="en"] .privacy-copy-en {
         scroll-margin-top: 190px;
     }
 }
+
+/* ---------- Desktop microphone decorations ---------- */
+
+.mic-decoration {
+    display: none;
+}
+
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+
+    #karaoke {
+        position: relative;
+    }
+
+    .mic-decoration {
+        display: grid;
+        grid-template-columns: repeat(2, 24px);
+        grid-template-rows: repeat(6, 30px);
+        gap: 8px 12px;
+        position: absolute;
+        pointer-events: none;
+    }
+
+    .mic-left {
+        right: calc(100% + 20px);
+        top: 20px;
+    }
+
+    .mic-right {
+        left: calc(100% + 20px);
+        bottom: 10px;
+    }
+
+    .mic-decoration span {
+        background: url("../images/microphone.svg") center / contain no-repeat;
+        animation: mic-breathe 2.666667s ease-in-out infinite;
+        animation-delay: var(--delay, 0s);
+    }
+
+    @keyframes mic-breathe {
+        0%, 100% { opacity: 0.13; }
+        50% { opacity: 0.48; }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mic-decoration span {
+        animation: none;
+        opacity: 0.25;
+    }
+}
