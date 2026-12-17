@@ -2256,12 +2256,12 @@ html[lang="en"] .privacy-copy-en {
 
     .mic-left {
         right: calc(100% + 20px);
-        top: 20px;
+        top: 35px;
     }
-
+ 
     .mic-right {
         left: calc(100% + 20px);
-        bottom: 10px;
+        bottom: 35px;
     }
 
     .mic-decoration span {
