@@ -2317,12 +2317,8 @@ html[lang="en"] .privacy-copy-en {
 
     #karaoke .mic-decoration {
         grid-template-columns: repeat(2, 32px);
-        grid-template-rows: repeat(5, 40px);
+        grid-template-rows: repeat(6, 40px);
         gap: 10px 12px;
-    }
-
-    #karaoke .mic-decoration span:nth-child(n+11) {
-        display: none;
     }
 
     #karaoke .mic-left {
@@ -2333,5 +2329,14 @@ html[lang="en"] .privacy-copy-en {
     #karaoke .mic-right {
         left: calc(90% + 20px);
         bottom: 35px;
+    }
+
+    #karaoke .mic-decoration span {
+        animation-name: karaoke-mic-breathe;
+    }
+
+    @keyframes karaoke-mic-breathe {
+        0%, 100% { opacity: 0.13; }
+        50% { opacity: 0.35; }
     }
 }
