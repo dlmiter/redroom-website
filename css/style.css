@@ -2310,3 +2310,28 @@ html[lang="en"] .privacy-copy-en {
         transform: scaleX(-1);
     }
 }
+
+/* ---------- Revised karaoke decorations ---------- */
+
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+
+    #karaoke .mic-decoration {
+        grid-template-columns: repeat(2, 32px);
+        grid-template-rows: repeat(5, 40px);
+        gap: 3px 12px;
+    }
+
+    #karaoke .mic-decoration span:nth-child(n+11) {
+        display: none;
+    }
+
+    #karaoke .mic-left {
+        right: calc(80% + 20px);
+        top: 35px;
+    }
+
+    #karaoke .mic-right {
+        left: calc(80% + 20px);
+        bottom: 35px;
+    }
+}
