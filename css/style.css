@@ -2318,7 +2318,7 @@ html[lang="en"] .privacy-copy-en {
     #karaoke .mic-decoration {
         grid-template-columns: repeat(2, 32px);
         grid-template-rows: repeat(5, 40px);
-        gap: 3px 12px;
+        gap: 10px 12px;
     }
 
     #karaoke .mic-decoration span:nth-child(n+11) {
@@ -2326,12 +2326,12 @@ html[lang="en"] .privacy-copy-en {
     }
 
     #karaoke .mic-left {
-        right: calc(80% + 20px);
+        right: calc(90% + 20px);
         top: 35px;
     }
 
     #karaoke .mic-right {
-        left: calc(80% + 20px);
+        left: calc(90% + 20px);
         bottom: 35px;
     }
 }
