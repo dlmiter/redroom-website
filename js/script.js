@@ -735,3 +735,78 @@ if (navbar) {
         }
     });
 })();
+
+/* ---------- Festive opening hours ---------- */
+
+(() => {
+    const holidays = [
+        { date: "2026-12-24", sv: "JULAFTON", en: "CHRISTMAS EVE", close: 2 },
+        { date: "2026-12-25", sv: "JULDAGEN", en: "CHRISTMAS DAY", close: 3 },
+        { date: "2026-12-26", sv: "ANNANDAG JUL", en: "BOXING DAY", close: 3 },
+        { date: "2026-12-31", sv: "NYÅRSAFTON", en: "NEW YEAR'S EVE", close: 2 },
+        { date: "2027-01-01", sv: "NYÅRSDAGEN", en: "NEW YEAR'S DAY", close: 3 }
+    ];
+
+    function renderFestiveHours() {
+        const schedule = document.getElementById("festive-schedule");
+        if (!schedule) return;
+
+        const en = localStorage.getItem("redroom-language") === "en";
+        const lang = en ? "en" : "sv";
+
+        document.getElementById("festive-title").textContent =
+            en ? "SPECIAL HOURS" : "AVVIKANDE ÖPPETTIDER";
+
+        document.getElementById("festive-subtitle").textContent =
+            en ? "BAR & OPEN MIC — NO BOOKING REQUIRED"
+               : "BAR & OPEN MIC — INGEN BOKNING KRÄVS";
+
+        const now = new Date();
+
+        const current = holidays.find(day => {
+            const closing = new Date(`${day.date}T21:00:00+01:00`);
+            closing.setTime(closing.getTime() + (day.close + 3) * 3600000);
+            return now < closing;
+        });
+
+        const isOpen = current &&
+            now >= new Date(`${current.date}T21:00:00+01:00`);
+
+        let html = "";
+
+        if (current) {
+            html += `
+                <div class="karaoke-row is-current">
+                    <span class="karaoke-day">
+                        <span class="karaoke-status ${isOpen ? "is-live" : "is-starting"}"
+                              style="color: ${isOpen ? "#20D34A" : "#C1121F"}">
+                            ${isOpen ? (en ? "OPEN" : "ÖPPET") : (en ? "OPENS" : "ÖPPNAR")}
+                        </span>
+                        ${current[lang]}
+                    </span>
+                    <span class="karaoke-time">21–${current.close}</span>
+                </div>
+            `;
+        }
+
+        holidays.forEach(day => {
+            html += `
+                <div class="karaoke-row karaoke-summary-row">
+                    <span class="karaoke-day">${day[lang]}</span>
+                    <span class="karaoke-time">21–${day.close}</span>
+                </div>
+            `;
+        });
+
+        schedule.innerHTML = html;
+    }
+
+    renderFestiveHours();
+
+    setInterval(renderFestiveHours, 30000);
+
+    document.getElementById("language-toggle")
+        ?.addEventListener("click", () => {
+            setTimeout(renderFestiveHours, 0);
+        });
+})();
