@@ -2368,3 +2368,33 @@ html[lang="en"] .privacy-copy-en {
         font-size: clamp(0.85rem, 3.8vw, 1.15rem);
     }
 }
+
+/* ---------- Desktop VIP rope decorations ---------- */
+
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+
+    .home-booking-section {
+        position: relative;
+    }
+
+    .home-booking-section .mic-decoration {
+        grid-template-columns: repeat(2, 24px);
+        grid-template-rows: repeat(5, 30px);
+        gap: 8px 12px;
+    }
+
+    .vip-left {
+        right: calc(90% + 20px);
+        top: 25px;
+    }
+
+    .vip-right {
+        left: calc(90% + 20px);
+        bottom: 25px;
+    }
+
+    .home-booking-section .mic-decoration span {
+        background-image: url("../images/vip-rope.svg");
+        animation-name: karaoke-mic-breathe;
+    }
+}
