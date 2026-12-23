@@ -2292,12 +2292,12 @@ html[lang="en"] .privacy-copy-en {
     }
 
     .door-left {
-        right: calc(100% + 20px);
+        right: calc(90% + 20px);
         top: 25px;
     }
 
     .door-right {
-        left: calc(100% + 20px);
+        left: calc(90% + 20px);
         bottom: 25px;
     }
 
