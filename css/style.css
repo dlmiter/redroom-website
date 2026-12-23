@@ -2331,7 +2331,8 @@ html[lang="en"] .privacy-copy-en {
         bottom: 35px;
     }
 
-    #karaoke .mic-decoration span {
+    #karaoke .mic-decoration span,
+    #oppettider .mic-decoration span {
         animation-name: karaoke-mic-breathe;
     }
 
