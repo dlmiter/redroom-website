@@ -2395,6 +2395,10 @@ html[lang="en"] .privacy-copy-en {
 
     .home-booking-section .mic-decoration span {
         background-image: url("../images/vip-rope.svg");
-        animation-name: karaoke-mic-breathe;
+        animation-name: vip-breathe;
     }
-}
+
+    @keyframes vip-breathe {
+        0%, 100% { opacity: 0.4; }
+        50% { opacity: 1; }
+    }
