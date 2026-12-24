@@ -2469,3 +2469,69 @@ html[lang="en"] .privacy-copy-en {
 .home-booking-section .mic-decoration {
     display: none !important;
 }
+
+/* ---------- Mobile decorations ---------- */
+
+@media (max-width: 750px) {
+
+    #festive-hours,
+    #karaoke,
+    #oppettider {
+        position: relative;
+    }
+
+    #festive-hours .mic-decoration,
+    #karaoke .mic-decoration,
+    #oppettider .mic-decoration {
+        display: grid;
+        position: absolute;
+        grid-template-columns: 14px;
+        grid-template-rows: none;
+        grid-auto-rows: 18px;
+        gap: 8px;
+        pointer-events: none;
+    }
+
+    .snow-left,
+    .mic-left,
+    .door-left {
+        left: 5px;
+        bottom: 10px;
+        top: auto;
+    }
+
+    .snow-right,
+    .mic-right,
+    .door-right {
+        right: 5px;
+        top: 10px;
+        bottom: auto;
+    }
+
+    .mic-decoration span {
+        background: url("../images/microphone.svg") center / contain no-repeat;
+        animation: mobile-breathe 2.666667s ease-in-out infinite;
+        animation-delay: var(--delay, 0s);
+    }
+
+    #festive-hours .mic-decoration span {
+        background-image: url("../images/snowflake.svg");
+    }
+
+    #oppettider .mic-decoration span {
+        background-image: url("../images/door.svg");
+    }
+
+    .door-right span {
+        transform: scaleX(-1);
+    }
+
+    @keyframes mobile-breathe {
+        0%, 100% { opacity: 0.13; }
+        50% { opacity: 0.35; }
+    }
+
+    .home-booking-section .mic-decoration {
+        display: none !important;
+    }
+}
