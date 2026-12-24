@@ -2402,3 +2402,27 @@ html[lang="en"] .privacy-copy-en {
         0%, 100% { opacity: 0.4; }
         50% { opacity: 1; }
     }
+
+    /* ---------- Desktop snowflake decorations ---------- */
+
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+
+    #festive-hours {
+        position: relative;
+    }
+
+    .snow-left {
+        right: calc(90% + 20px);
+        top: 25px;
+    }
+
+    .snow-right {
+        left: calc(90% + 20px);
+        bottom: 25px;
+    }
+
+    #festive-hours .mic-decoration span {
+        background-image: url("../images/snowflake.svg");
+        animation-name: karaoke-mic-breathe;
+    }
+}
