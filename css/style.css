@@ -2463,3 +2463,9 @@ html[lang="en"] .privacy-copy-en {
         bottom: auto;
     }
 }
+
+/* ---------- Disable booking decorations ---------- */
+
+.home-booking-section .mic-decoration {
+    display: none !important;
+}
