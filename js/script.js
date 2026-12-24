@@ -810,3 +810,73 @@ if (navbar) {
             setTimeout(renderFestiveHours, 0);
         });
 })();
+
+/* ---------- Adaptive desktop decoration count ---------- */
+
+(() => {
+    const desktop = window.matchMedia(
+        "(min-width: 1200px) and (hover: hover) and (pointer: fine)"
+    );
+
+    const sections = document.querySelectorAll(
+        "#festive-hours, #karaoke, #oppettider, .home-booking-section"
+    );
+
+    const originals = new Map();
+
+    sections.forEach(section => {
+        section.querySelectorAll(".mic-decoration").forEach(grid => {
+            originals.set(grid, Array.from(grid.children));
+        });
+    });
+
+    function updateDecorations() {
+        sections.forEach(section => {
+            const karaoke = section.id === "karaoke";
+            const rowHeight = karaoke ? 40 : 30;
+            const gap = karaoke ? 10 : 8;
+
+            const rows = Math.max(
+                1,
+                Math.floor(
+                    (section.clientHeight - 30 + gap) /
+                    (rowHeight + gap)
+                ) - 1
+            );
+
+            section.querySelectorAll(".mic-decoration").forEach(grid => {
+                if (!desktop.matches) {
+                    grid.replaceChildren(...originals.get(grid));
+                    return;
+                }
+
+                const count = rows * 2;
+
+                if (grid.children.length === count) return;
+
+                while (grid.children.length > count) {
+                    grid.lastElementChild.remove();
+                }
+
+                while (grid.children.length < count) {
+                    const icon = document.createElement("span");
+
+                    icon.style.setProperty(
+                        "--delay",
+                        `-${(Math.random() * 2.66).toFixed(2)}s`
+                    );
+
+                    grid.appendChild(icon);
+                }
+            });
+        });
+    }
+
+    const observer = new ResizeObserver(updateDecorations);
+
+    sections.forEach(section => observer.observe(section));
+
+    desktop.addEventListener("change", updateDecorations);
+
+    updateDecorations();
+})();
