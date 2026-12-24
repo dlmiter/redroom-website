@@ -2402,8 +2402,9 @@ html[lang="en"] .privacy-copy-en {
         0%, 100% { opacity: 0.4; }
         50% { opacity: 1; }
     }
+}
 
-    /* ---------- Desktop snowflake decorations ---------- */
+/* ---------- Desktop snowflake decorations ---------- */
 
 @media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
 
@@ -2424,5 +2425,41 @@ html[lang="en"] .privacy-copy-en {
     #festive-hours .mic-decoration span {
         background-image: url("../images/snowflake.svg");
         animation-name: karaoke-mic-breathe;
+    }
+}
+
+/* ---------- Adaptive desktop decorations ---------- */
+
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
+
+    .mic-decoration {
+        grid-template-rows: none;
+        grid-auto-rows: 30px;
+    }
+
+    #karaoke .mic-decoration {
+        grid-template-rows: none;
+        grid-auto-rows: 40px;
+    }
+
+    .home-booking-section .mic-decoration {
+        grid-template-rows: none;
+        grid-auto-rows: 30px;
+    }
+
+    #karaoke .mic-left,
+    .door-left,
+    .snow-left,
+    .vip-left {
+        top: auto;
+        bottom: 15px;
+    }
+
+    #karaoke .mic-right,
+    .door-right,
+    .snow-right,
+    .vip-right {
+        top: 15px;
+        bottom: auto;
     }
 }
