@@ -845,10 +845,16 @@ if (navbar) {
             );
 
             section.querySelectorAll(".mic-decoration").forEach(grid => {
-                if (!desktop.matches) {
+                const mobile = window.matchMedia("(max-width: 750px)").matches;
+
+                if (!desktop.matches && !mobile) {
                     grid.replaceChildren(...originals.get(grid));
                     return;
                 }
+
+                const count = mobile
+                    ? Math.max(0, Math.floor((section.clientHeight - 20 + 8) / 26) - 1)
+                    : rows * 2;
 
                 const count = rows * 2;
 
