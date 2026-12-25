@@ -856,8 +856,6 @@ if (navbar) {
                     ? Math.max(0, Math.floor((section.clientHeight - 20 + 8) / 26) - 1)
                     : rows * 2;
 
-                const count = rows * 2;
-
                 if (grid.children.length === count) return;
 
                 while (grid.children.length > count) {
