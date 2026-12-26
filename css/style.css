@@ -2628,3 +2628,17 @@ html[lang="en"] .privacy-copy-en {
         font-weight: 400;
     }
 }
+
+/* ---------- Mobile typography refinements ---------- */
+
+@media (max-width: 750px) {
+
+    .home-booking-intro,
+    .footer-faq-link {
+        font-weight: 400;
+    }
+
+    .hero-content p {
+        font-size: 0.75rem;
+    }
+}
