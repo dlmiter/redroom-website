@@ -535,49 +535,71 @@ window.setInterval(() => {
     renderKaraokeSchedule();
 }, 60000);
 
-/* ---------- Gallery ---------- */
-
 const galleryStrip = document.querySelector(".gallery-strip");
 const galleryImages = document.querySelectorAll(".gallery-strip img");
 
 if (galleryStrip && galleryImages.length > 0) {
-    let galleryAutoScroll;
     let galleryPaused = false;
+    let animationFrame;
+    let animating = false;
 
-    const desktopGallery = window.matchMedia("(min-width: 751px)");
+    const interval = 2500;
+    const duration = 800;
 
-    function startGalleryAutoScroll() {
-        window.clearInterval(galleryAutoScroll);
+    function easeInOut(t) {
+        return t < 0.5
+            ? 4 * t * t * t
+            : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    }
 
-        if (!desktopGallery.matches) {
-            return;
+    function animateScroll(target) {
+        cancelAnimationFrame(animationFrame);
+
+        const start = galleryStrip.scrollLeft;
+        const distance = target - start;
+        const startTime = performance.now();
+
+        animating = true;
+
+        function step(now) {
+            const progress = Math.min((now - startTime) / duration, 1);
+
+            galleryStrip.scrollLeft =
+                start + distance * easeInOut(progress);
+
+            if (progress < 1) {
+                animationFrame = requestAnimationFrame(step);
+            } else {
+                animating = false;
+            }
         }
 
-        galleryAutoScroll = window.setInterval(() => {
-            if (galleryPaused) {
-                return;
-            }
-
-            const firstImage = galleryImages[0];
-            const imageWidth = firstImage.getBoundingClientRect().width;
-
-            const nearEnd =
-                galleryStrip.scrollLeft + galleryStrip.clientWidth >=
-                galleryStrip.scrollWidth - imageWidth / 2;
-
-            if (nearEnd) {
-                galleryStrip.scrollTo({
-                    left: 0,
-                    behavior: "smooth"
-                });
-            } else {
-                galleryStrip.scrollBy({
-                    left: imageWidth,
-                    behavior: "smooth"
-                });
-            }
-        }, 5000);
+        animationFrame = requestAnimationFrame(step);
     }
+
+    // Seamless looping
+    galleryImages.forEach(image => {
+        const clone = image.cloneNode(true);
+        clone.setAttribute("aria-hidden", "true");
+        galleryStrip.appendChild(clone);
+    });
+
+    setInterval(() => {
+        if (galleryPaused || animating) return;
+
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+        const imageWidth = galleryImages[0].getBoundingClientRect().width;
+        const loopWidth = galleryStrip.children[galleryImages.length].offsetLeft
+            - galleryImages[0].offsetLeft;
+
+        if (galleryStrip.scrollLeft >= loopWidth - 1) {
+            galleryStrip.scrollLeft -= loopWidth;
+        }
+
+        animateScroll(galleryStrip.scrollLeft + imageWidth);
+
+    }, interval);
 
     galleryStrip.addEventListener("mouseenter", () => {
         galleryPaused = true;
@@ -589,21 +611,29 @@ if (galleryStrip && galleryImages.length > 0) {
 
     galleryStrip.addEventListener("pointerdown", () => {
         galleryPaused = true;
+        cancelAnimationFrame(animationFrame);
+        animating = false;
     });
 
-    galleryStrip.addEventListener("pointerup", () => {
+    window.addEventListener("pointerup", () => {
+        galleryPaused = galleryStrip.matches(":hover") &&
+            window.matchMedia("(hover: hover)").matches;
+    });
+
+    galleryStrip.addEventListener("pointercancel", () => {
         galleryPaused = false;
     });
 
-    galleryImages.forEach((image) => {
+    galleryStrip.addEventListener("click", event => {
+        const image = event.target.closest("img");
+        if (image) openGalleryImage(image);
+    });
+
+    galleryImages.forEach(image => {
         image.setAttribute("tabindex", "0");
         image.setAttribute("role", "button");
 
-        image.addEventListener("click", () => {
-            openGalleryImage(image);
-        });
-
-        image.addEventListener("keydown", (event) => {
+        image.addEventListener("keydown", event => {
             if (event.key === "Enter" || event.key === " ") {
                 event.preventDefault();
                 openGalleryImage(image);
@@ -641,25 +671,17 @@ if (galleryStrip && galleryImages.length > 0) {
         }
 
         function handleEscape(event) {
-            if (event.key === "Escape") {
-                closeLightbox();
-            }
+            if (event.key === "Escape") closeLightbox();
         }
 
         closeButton.addEventListener("click", closeLightbox);
 
-        lightbox.addEventListener("click", (event) => {
-            if (event.target === lightbox) {
-                closeLightbox();
-            }
+        lightbox.addEventListener("click", event => {
+            if (event.target === lightbox) closeLightbox();
         });
 
         document.addEventListener("keydown", handleEscape);
     }
-
-    startGalleryAutoScroll();
-
-    desktopGallery.addEventListener("change", startGalleryAutoScroll);
 }
 
 /* ---------- Sliding navbar ---------- */
