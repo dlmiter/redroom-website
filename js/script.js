@@ -616,8 +616,18 @@ if (galleryStrip && galleryImages.length > 0) {
     });
 
     window.addEventListener("pointerup", () => {
+        if (!galleryPaused) return;
+
         galleryPaused = galleryStrip.matches(":hover") &&
             window.matchMedia("(hover: hover)").matches;
+
+        const imageWidth =
+            galleryImages[0].getBoundingClientRect().width;
+
+        const target =
+            Math.round(galleryStrip.scrollLeft / imageWidth) * imageWidth;
+
+        animateScroll(target);
     });
 
     galleryStrip.addEventListener("pointercancel", () => {
