@@ -2535,3 +2535,9 @@ html[lang="en"] .privacy-copy-en {
         display: none !important;
     }
 }
+
+/* ---------- Hide gallery title ---------- */
+
+.gallery-title {
+    display: none !important;
+}
