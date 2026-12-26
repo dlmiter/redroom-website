@@ -2612,3 +2612,19 @@ html[lang="en"] .privacy-copy-en {
         font-size: clamp(0.7rem, 3.8vw, 1.5rem);
     }
 }
+
+/* ---------- Lighter mobile typography ---------- */
+
+@media (max-width: 750px) {
+
+    .hero-content p {
+        font-weight: 400;
+    }
+
+    .karaoke-summary-row .karaoke-day,
+    .karaoke-summary-row .karaoke-time,
+    .hours-summary-row .hours-day,
+    .hours-summary-row .hours-time {
+        font-weight: 400;
+    }
+}
