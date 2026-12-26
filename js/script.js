@@ -544,7 +544,7 @@ if (galleryStrip && galleryImages.length > 0) {
     let animating = false;
 
     const interval = 2500;
-    const duration = 1600;
+    const duration = 2000;
 
     function easeInOut(t) {
         return t < 0.5
