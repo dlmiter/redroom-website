@@ -2541,3 +2541,74 @@ html[lang="en"] .privacy-copy-en {
 .gallery-title {
     display: none !important;
 }
+
+/* ---------- Revised mobile schedule layout ---------- */
+
+@media (max-width: 750px) {
+
+    #festive-hours,
+    #karaoke,
+    #oppettider {
+        padding-left: 9%;
+        padding-right: 9%;
+        overflow: hidden;
+    }
+
+    .karaoke-schedule,
+    .opening-hours-list {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    /* Thinner divider */
+
+    .karaoke-row.is-current,
+    .hours-row.is-today {
+        border-bottom: 1px solid #ffffff;
+    }
+
+    /* Smaller, lighter subtitle */
+
+    #karaoke .karaoke-open-mic-text,
+    #festive-subtitle {
+        font-size: clamp(0.55rem, 2.5vw, 0.85rem);
+        font-weight: 400;
+        letter-spacing: 0.04em;
+    }
+
+    /* Current day and status */
+
+    .karaoke-row.is-current .karaoke-status,
+    .karaoke-row.is-current .karaoke-day,
+    .hours-row.is-today .hours-open,
+    .hours-row.is-today .hours-day {
+        font-size: clamp(0.85rem, 5.2vw, 2rem);
+    }
+
+    /* Current time */
+
+    .karaoke-row.is-current .karaoke-time,
+    .hours-row.is-today .hours-time {
+        font-size: clamp(1.3rem, 7vw, 2.5rem);
+    }
+
+    /* Weekly schedule */
+
+    .karaoke-summary-row .karaoke-day,
+    .hours-summary-row .hours-day {
+        font-size: clamp(0.8rem, 4vw, 1.5rem);
+    }
+
+    .karaoke-summary-row .karaoke-time,
+    .hours-summary-row .hours-time {
+        font-size: clamp(1rem, 5.2vw, 2rem);
+    }
+
+    /* Accommodate longer festive day names */
+
+    #festive-schedule .karaoke-row.is-current .karaoke-day,
+    #festive-schedule .karaoke-row.is-current .karaoke-status {
+        font-size: clamp(0.7rem, 3.8vw, 1.5rem);
+    }
+}
