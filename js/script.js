@@ -788,6 +788,8 @@ if (navbar) {
         }
 
         holidays.forEach(day => {
+            if (day === current) return;
+
             html += `
                 <div class="karaoke-row karaoke-summary-row">
                     <span class="karaoke-day">${day[lang]}</span>
