@@ -2642,3 +2642,10 @@ html[lang="en"] .privacy-copy-en {
         font-size: 0.75rem;
     }
 }
+
+/* ---------- Custom gallery easing ---------- */
+
+.gallery-strip {
+    scroll-behavior: auto;
+    scroll-snap-type: none;
+}
