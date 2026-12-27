@@ -609,30 +609,57 @@ if (galleryStrip && galleryImages.length > 0) {
         galleryPaused = false;
     });
 
+    let snapTimer;
+    let pointerHeld = false;
+    let manualScrolling = false;
+
+    function scheduleSnap() {
+        clearTimeout(snapTimer);
+
+        snapTimer = setTimeout(() => {
+            if (pointerHeld || animating) return;
+
+            const position = galleryStrip.scrollLeft;
+            const first = galleryStrip.firstElementChild.offsetLeft;
+            const max = galleryStrip.scrollWidth - galleryStrip.clientWidth;
+
+            const positions = Array.from(galleryStrip.children)
+                .map(image => Math.min(max, image.offsetLeft - first));
+
+            const target = positions.reduce((closest, next) =>
+                Math.abs(next - position) < Math.abs(closest - position)
+                    ? next : closest
+            );
+
+            manualScrolling = false;
+            animateScroll(target);
+        }, 150);
+    }
+
     galleryStrip.addEventListener("pointerdown", () => {
-        galleryPaused = true;
+        pointerHeld = true;
+        manualScrolling = true;
+        clearTimeout(snapTimer);
         cancelAnimationFrame(animationFrame);
         animating = false;
     });
 
-    window.addEventListener("pointerup", () => {
-        if (!galleryPaused) return;
+    function releaseGallery() {
+        if (!pointerHeld) return;
 
-        galleryPaused = galleryStrip.matches(":hover") &&
-            window.matchMedia("(hover: hover)").matches;
+        pointerHeld = false;
+        scheduleSnap();
+    }
 
-        const imageWidth =
-            galleryImages[0].getBoundingClientRect().width;
+    window.addEventListener("pointerup", releaseGallery);
+    window.addEventListener("pointercancel", releaseGallery);
 
-        const target =
-            Math.round(galleryStrip.scrollLeft / imageWidth) * imageWidth;
+    galleryStrip.addEventListener("scroll", () => {
+        if (animating) return;
 
-        animateScroll(target);
-    });
-
-    galleryStrip.addEventListener("pointercancel", () => {
-        galleryPaused = false;
-    });
+        manualScrolling = true;
+        scheduleSnap();
+    }, { passive: true });
 
     galleryStrip.addEventListener("click", event => {
         const image = event.target.closest("img");
