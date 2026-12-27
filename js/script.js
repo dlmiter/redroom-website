@@ -552,7 +552,7 @@ if (galleryStrip && galleryImages.length > 0) {
             : 1 - Math.pow(-2 * t + 2, 3) / 2;
     }
 
-    function animateScroll(target) {
+    function animateScroll(target, speed = duration) {
         cancelAnimationFrame(animationFrame);
 
         const start = galleryStrip.scrollLeft;
@@ -562,7 +562,7 @@ if (galleryStrip && galleryImages.length > 0) {
         animating = true;
 
         function step(now) {
-            const progress = Math.min((now - startTime) / duration, 1);
+            const progress = Math.min((now - startTime) / speed, 1);
 
             galleryStrip.scrollLeft =
                 start + distance * easeInOut(progress);
@@ -585,7 +585,7 @@ if (galleryStrip && galleryImages.length > 0) {
     });
 
     setInterval(() => {
-        if (galleryPaused || animating) return;
+        if (galleryPaused || animating || manualScrolling) return;
 
         if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
@@ -632,7 +632,7 @@ if (galleryStrip && galleryImages.length > 0) {
             );
 
             manualScrolling = false;
-            animateScroll(target);
+            animateScroll(target, 450);
         }, 150);
     }
 
