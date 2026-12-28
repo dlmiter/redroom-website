@@ -681,12 +681,14 @@ if (galleryStrip && galleryImages.length > 0) {
     function openGalleryImage(image) {
         galleryPaused = true;
 
+        const photos = Array.from(galleryImages);
+        let index = photos.findIndex(photo => photo.src === image.src);
+        if (index < 0) index = 0;
+
         const lightbox = document.createElement("div");
         lightbox.className = "gallery-lightbox";
 
         const enlargedImage = document.createElement("img");
-        enlargedImage.src = image.src;
-        enlargedImage.alt = image.alt;
 
         const closeButton = document.createElement("button");
         closeButton.className = "gallery-lightbox-close";
@@ -694,30 +696,84 @@ if (galleryStrip && galleryImages.length > 0) {
         closeButton.setAttribute("aria-label", "Stäng bild");
         closeButton.textContent = "×";
 
-        lightbox.appendChild(enlargedImage);
-        lightbox.appendChild(closeButton);
+        const prevButton = document.createElement("button");
+        prevButton.className = "gallery-lightbox-prev";
+        prevButton.textContent = "‹";
+        prevButton.setAttribute("aria-label", "Previous photo");
+
+        const nextButton = document.createElement("button");
+        nextButton.className = "gallery-lightbox-next";
+        nextButton.textContent = "›";
+        nextButton.setAttribute("aria-label", "Next photo");
+
+        const counter = document.createElement("div");
+        counter.className = "gallery-lightbox-counter";
+
+        function showPhoto(direction = 0) {
+            index = (index + direction + photos.length) % photos.length;
+
+            enlargedImage.src = photos[index].src;
+            enlargedImage.alt = photos[index].alt;
+            counter.textContent = `${index + 1} / ${photos.length}`;
+
+            enlargedImage.animate(
+                [{ opacity: 0.3 }, { opacity: 1 }],
+                { duration: 250, easing: "ease-in-out" }
+            );
+        }
+
+        lightbox.append(
+            enlargedImage,
+            closeButton,
+            prevButton,
+            nextButton,
+            counter
+        );
 
         document.body.appendChild(lightbox);
         document.body.classList.add("gallery-lightbox-open");
+
+        showPhoto();
 
         function closeLightbox() {
             lightbox.remove();
             document.body.classList.remove("gallery-lightbox-open");
             galleryPaused = false;
-            document.removeEventListener("keydown", handleEscape);
+            document.removeEventListener("keydown", handleKeys);
         }
 
-        function handleEscape(event) {
+        function handleKeys(event) {
             if (event.key === "Escape") closeLightbox();
+            if (event.key === "ArrowLeft") showPhoto(-1);
+            if (event.key === "ArrowRight") showPhoto(1);
         }
 
+        prevButton.addEventListener("click", () => showPhoto(-1));
+        nextButton.addEventListener("click", () => showPhoto(1));
         closeButton.addEventListener("click", closeLightbox);
 
         lightbox.addEventListener("click", event => {
             if (event.target === lightbox) closeLightbox();
         });
 
-        document.addEventListener("keydown", handleEscape);
+        let touchStartX = 0;
+        let touchStartY = 0;
+
+        enlargedImage.addEventListener("touchstart", event => {
+            touchStartX = event.changedTouches[0].clientX;
+            touchStartY = event.changedTouches[0].clientY;
+        }, { passive: true });
+
+        enlargedImage.addEventListener("touchend", event => {
+            const dx = event.changedTouches[0].clientX - touchStartX;
+            const dy = event.changedTouches[0].clientY - touchStartY;
+
+            if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) {
+                showPhoto(dx < 0 ? 1 : -1);
+            }
+        }, { passive: true });
+
+        document.addEventListener("keydown", handleKeys);
     }
 }
 
