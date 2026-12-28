@@ -2649,3 +2649,65 @@ html[lang="en"] .privacy-copy-en {
     scroll-behavior: auto;
     scroll-snap-type: none;
 }
+
+/* ---------- Gallery lightbox navigation ---------- */
+
+.gallery-lightbox-prev,
+.gallery-lightbox-next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    font-size: 4rem;
+    cursor: pointer;
+    padding: 0.5rem 1rem;
+    z-index: 2;
+    opacity: 0.75;
+    transition: opacity 0.2s ease;
+}
+
+.gallery-lightbox-prev {
+    left: 3%;
+}
+
+.gallery-lightbox-next {
+    right: 3%;
+}
+
+.gallery-lightbox-prev:hover,
+.gallery-lightbox-next:hover {
+    opacity: 1;
+}
+
+.gallery-lightbox-counter {
+    position: absolute;
+    bottom: 3%;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #ffffff;
+    font-size: 0.85rem;
+    opacity: 0.7;
+    letter-spacing: 0.1em;
+}
+
+.gallery-lightbox img {
+    touch-action: pan-y;
+}
+
+@media (max-width: 750px) {
+    .gallery-lightbox-prev,
+    .gallery-lightbox-next {
+        font-size: 2.5rem;
+        padding: 0.5rem;
+    }
+
+    .gallery-lightbox-prev {
+        left: 1%;
+    }
+
+    .gallery-lightbox-next {
+        right: 1%;
+    }
+}
