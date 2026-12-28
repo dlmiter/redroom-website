@@ -2746,7 +2746,7 @@ html[lang="en"] .privacy-copy-en {
 
 @media (min-width: 751px) {
     .gallery-lightbox-close {
-        top: 3%;
+        top: 5%;
         right: 12%;
     }
 }
