@@ -2903,3 +2903,22 @@ html[lang="en"] .privacy-copy-en {
         font-size: 1rem;
     }
 }
+
+/* ---------- Desktop booking button alignment ---------- */
+
+@media (min-width: 751px) {
+    .home-booking-option .booking-button-text {
+        width: 100%;
+        min-height: 2.4em;
+        justify-content: center;
+        gap: 0;
+    }
+
+    .booking-venue .booking-button-text {
+        max-width: 220px;
+    }
+
+    .home-booking-option i {
+        font-size: 1.3rem;
+    }
+}
