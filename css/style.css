@@ -2751,3 +2751,41 @@ html[lang="en"] .privacy-copy-en {
         right: auto;
     }
 }
+
+/* ---------- Mobile lightbox refinements ---------- */
+
+/* Portrait */
+@media (hover: none) and (pointer: coarse) and (orientation: portrait) {
+    .gallery-lightbox-close {
+        top: 2%;
+        left: 4%;
+        right: auto;
+    }
+
+    .gallery-lightbox-counter {
+        position: static;
+        transform: none;
+        margin-top: 12px;
+    }
+
+    .gallery-lightbox {
+        flex-direction: column;
+    }
+}
+
+/* Landscape */
+@media (hover: none) and (pointer: coarse) and (orientation: landscape) {
+    .gallery-lightbox-prev {
+        left: 14%;
+    }
+
+    .gallery-lightbox-next {
+        right: 14%;
+    }
+
+    .gallery-lightbox-close {
+        top: 5%;
+        left: 14%;
+        right: auto;
+    }
+}
