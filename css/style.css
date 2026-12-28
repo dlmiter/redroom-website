@@ -2711,3 +2711,35 @@ html[lang="en"] .privacy-copy-en {
         right: 1%;
     }
 }
+
+/* ---------- Lightbox visual refinements ---------- */
+
+.gallery-lightbox-prev,
+.gallery-lightbox-next,
+.gallery-lightbox-counter {
+    color: #FFDEAB;
+    opacity: 1;
+}
+
+.gallery-lightbox-close {
+    background: #FFDEAB;
+    color: #111111;
+}
+
+@media (min-width: 751px) {
+    .gallery-lightbox-prev {
+        left: 12%;
+    }
+
+    .gallery-lightbox-next {
+        right: 12%;
+    }
+
+    .gallery-lightbox img {
+        max-height: 90vh;
+    }
+
+    .gallery-lightbox-counter {
+        bottom: 2%;
+    }
+}
