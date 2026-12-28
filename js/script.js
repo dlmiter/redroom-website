@@ -855,7 +855,6 @@ if (navbar) {
 
 (() => {
     const holidays = [
-        { date: "2026-12-26", sv: "ANNANDAG JUL", en: "BOXING DAY", close: 3 },
         { date: "2026-12-31", sv: "NYÅRSAFTON", en: "NEW YEAR'S EVE", close: 2 },
         { date: "2027-01-01", sv: "NYÅRSDAGEN", en: "NEW YEAR'S DAY", close: 3 }
     ];
