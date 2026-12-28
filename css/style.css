@@ -2743,3 +2743,10 @@ html[lang="en"] .privacy-copy-en {
         bottom: 2%;
     }
 }
+
+@media (min-width: 751px) {
+    .gallery-lightbox-close {
+        top: 3%;
+        right: 12%;
+    }
+}
