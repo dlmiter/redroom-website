@@ -372,11 +372,11 @@ function renderStaticLanguage() {
         }
 
         if (homeBookingKaraokeTitle) {
-            homeBookingKaraokeTitle.textContent = "PRIVAT KARAOKE";
+            homeBookingKaraokeTitle.textContent = "KARAOKE";
         }
 
         if (homeBookingKaraokeText) {
-            homeBookingKaraokeText.textContent = "För grupper på 10+ personer söndag–onsdag.";
+            homeBookingKaraokeText.textContent = "SÖNDAG–ONSDAG";
         }
 
         if (homeBookingLink) {
@@ -455,11 +455,11 @@ function renderStaticLanguage() {
         }
 
         if (homeBookingKaraokeTitle) {
-            homeBookingKaraokeTitle.textContent = "PRIVATE KARAOKE";
+            homeBookingKaraokeTitle.textContent = "KARAOKE";
         }
 
         if (homeBookingKaraokeText) {
-            homeBookingKaraokeText.textContent = "For groups of 10+ Sunday–Wednesday.";
+            homeBookingKaraokeText.textContent = "SUNDAY–WEDNESDAY";
         }
 
         if (homeBookingLink) {
