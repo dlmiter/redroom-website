@@ -2813,3 +2813,10 @@ html[lang="en"] .privacy-copy-en {
 .hours-row.is-today .hours-time {
     font-weight: 400;
 }
+
+/* ---------- Lighter schedule status indicators ---------- */
+
+.karaoke-status,
+.hours-open {
+    font-weight: 400;
+}
