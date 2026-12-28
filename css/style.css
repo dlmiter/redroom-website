@@ -2789,3 +2789,18 @@ html[lang="en"] .privacy-copy-en {
         right: auto;
     }
 }
+
+/* ---------- Lighter desktop typography ---------- */
+
+@media (min-width: 751px) {
+    .hero-content p,
+    #festive-subtitle,
+    .karaoke-open-mic-text,
+    .karaoke-summary-row .karaoke-day,
+    .karaoke-summary-row .karaoke-time,
+    .hours-summary-row .hours-day,
+    .hours-summary-row .hours-time,
+    #footer-faq-link {
+        font-weight: 400;
+    }
+}
