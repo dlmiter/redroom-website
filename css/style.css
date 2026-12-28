@@ -2804,3 +2804,12 @@ html[lang="en"] .privacy-copy-en {
         font-weight: 400;
     }
 }
+
+/* ---------- Lighter current-day schedules ---------- */
+
+.karaoke-row.is-current .karaoke-day,
+.karaoke-row.is-current .karaoke-time,
+.hours-row.is-today .hours-day,
+.hours-row.is-today .hours-time {
+    font-weight: 400;
+}
